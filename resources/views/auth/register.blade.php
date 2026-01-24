@@ -1,170 +1,176 @@
 @extends('layouts.app')
 
-@section('title', 'Membership Application | Danaku')
+@section('title', 'Join Circle Sultan | Danaku')
 
 @section('content')
-<div class="min-h-screen bg-[#050505] flex items-center justify-center p-4 sm:p-8 select-none relative overflow-hidden">
+<style>
+    nav#navbar { display: none !important; }
+    footer { display: none !important; }
     
-    <div class="fixed inset-0 pointer-events-none">
-        <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('https://grainy-gradients.vercel.app/noise.svg');"></div>
-        <div class="absolute top-[-10%] right-[-10%] w-[600px] h-[600px] bg-[#C5A059]/5 rounded-full blur-[120px]"></div>
-        <div class="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] bg-[#C5A059]/3 rounded-full blur-[100px]"></div>
-    </div>
+    /* Custom Animation for Overlay */
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-slide-up { animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+</style>
 
-    <div class="w-full max-w-[1100px] grid grid-cols-1 lg:grid-cols-12 bg-[#0A0A0A] rounded-[20px] border border-white/5 shadow-[0_0_50px_rgba(0,0,0,0.8)] relative z-10 overflow-hidden min-h-[700px]">
-        
-        <div class="lg:col-span-5 relative hidden lg:flex flex-col justify-between p-16 bg-[#080808] border-r border-white/5 overflow-hidden group">
-            <div class="absolute inset-0 z-0">
-                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover grayscale opacity-20 group-hover:scale-110 transition-transform duration-[30s]">
-                <div class="absolute inset-0 bg-gradient-to-b from-[#080808] via-transparent to-[#080808]"></div>
-            </div>
+<div class="min-h-screen pt-24 pb-12 px-6 relative flex items-center justify-center overflow-hidden font-sans">
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 -z-10 w-[1200px] h-[700px] bg-gradient-to-b from-blue-100/50 via-white to-transparent rounded-[100%] blur-3xl"></div>
+    <div class="absolute -bottom-24 -left-24 -z-10 w-96 h-96 bg-brand-50/50 rounded-full blur-3xl opacity-60"></div>
+    <div class="absolute top-1/2 -right-24 -z-10 w-80 h-80 bg-purple-50/50 rounded-full blur-3xl opacity-60"></div>
 
-            <div class="relative z-10">
-                <div class="inline-flex items-center gap-2 mb-8 opacity-80">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#C5A059]"></span>
-                    <span class="text-white font-serif tracking-[0.3em] uppercase text-[10px]">Private Registration</span>
-                </div>
-                
-                <h2 class="font-serif text-5xl text-white leading-[1.1] mb-6">
-                    A New <br>
-                    <span class="italic text-[#C5A059]">Standard.</span>
-                </h2>
-                <p class="text-zinc-500 text-sm leading-relaxed max-w-xs">
-                    Bergabunglah dengan ekosistem finansial paling eksklusif. Keamanan mutlak untuk pertumbuhan aset Anda.
-                </p>
+    <div class="w-full max-w-[550px] relative z-10">
+        <div class="text-center mb-8 space-y-3">
+            <div class="inline-flex p-3 bg-white border border-slate-100 rounded-2xl shadow-sm mb-2">
+                <i data-lucide="user-plus" class="w-8 h-8 text-brand-600"></i>
             </div>
-
-            <div class="relative z-10 space-y-6 border-t border-white/5 pt-10">
-                <div class="flex items-center gap-4">
-                    <div class="w-8 h-8 rounded-full border border-[#C5A059]/30 flex items-center justify-center text-[#C5A059] text-[10px]">01</div>
-                    <span class="text-[10px] uppercase tracking-widest text-zinc-400">Identity Protection</span>
-                </div>
-                <div class="flex items-center gap-4">
-                    <div class="w-8 h-8 rounded-full border border-[#C5A059]/30 flex items-center justify-center text-[#C5A059] text-[10px]">02</div>
-                    <span class="text-[10px] uppercase tracking-widest text-zinc-400">Fast Track Approval</span>
-                </div>
-                <div class="flex items-center gap-4">
-                    <div class="w-8 h-8 rounded-full border border-[#C5A059]/30 flex items-center justify-center text-[#C5A059] text-[10px]">03</div>
-                    <span class="text-[10px] uppercase tracking-widest text-zinc-400">Priority Support</span>
-                </div>
-            </div>
+            <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight font-display">
+                Join Danaku<span class="text-brand-600">.</span>
+            </h1>
+            <p class="text-slate-500 font-medium">Buat Akun & Atur Keamanan Vault</p>
         </div>
 
-        <div class="lg:col-span-7 p-8 md:p-16 flex items-center bg-[#0A0A0A]">
-            <div class="w-full">
-                <div class="mb-12">
-                    <h3 class="font-serif text-3xl text-white mb-2">Create Account</h3>
-                    <p class="text-zinc-500 text-xs tracking-wide">Silakan lengkapi data keanggotaan Anda.</p>
-                    
-                    @if(request('amount'))
-                    <div class="mt-6 p-4 border border-[#C5A059]/20 bg-[#C5A059]/5 rounded-sm">
-                        <p class="text-[10px] text-[#C5A059] uppercase tracking-widest font-bold mb-1">Pre-Approved Offer</p>
-                        <p class="text-zinc-400 text-xs font-light">
-                            Limit IDR <span class="text-white font-medium">{{ number_format(request('amount')) }}</span> 
-                            Tenor <span class="text-white font-medium">{{ request('tenor') }} Months</span>
-                        </p>
-                    </div>
-                    @endif
-                </div>
-
-                <form action="{{ route('register') }}" method="POST" id="formRegister" class="space-y-10">
+        <div class="glass border border-white/60 rounded-[2.5rem] shadow-soft p-1 w-full relative group">
+            <div class="absolute inset-0 rounded-[2.5rem] bg-gradient-to-br from-brand-500/10 to-transparent -z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            
+            <div class="bg-white/60 backdrop-blur-md rounded-[2.3rem] p-8 md:p-10 relative overflow-hidden">
+                
+                <form id="formRegister" action="{{ route('register') }}" method="POST" class="space-y-5">
                     @csrf
                     
                     @if(request('amount'))
                         <input type="hidden" name="loan_amount" value="{{ request('amount') }}">
                         <input type="hidden" name="loan_tenor" value="{{ request('tenor') }}">
+                        
+                        <div class="p-4 bg-brand-50 border border-brand-100 rounded-2xl flex items-center gap-3 mb-6">
+                            <div class="w-10 h-10 bg-brand-100 rounded-full flex items-center justify-center text-brand-600">
+                                <i data-lucide="gift" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] uppercase tracking-widest text-brand-600 font-bold">Penawaran Spesial</p>
+                                <p class="text-xs text-slate-600 font-medium">Limit <span class="text-slate-900 font-bold">IDR {{ number_format(request('amount')) }}</span> disiapkan.</p>
+                            </div>
+                        </div>
                     @endif
 
-                    <div class="grid md:grid-cols-2 gap-x-10 gap-y-10">
-                        <div class="group relative">
-                            <input type="text" name="name" required class="peer w-full bg-transparent border-b border-white/10 py-3 text-sm text-white focus:outline-none focus:border-[#C5A059] transition-all placeholder-transparent">
-                            <label class="absolute left-0 -top-4 text-[10px] uppercase tracking-widest text-zinc-600 transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-3 peer-focus:-top-4 peer-focus:text-[#C5A059]">Full Name</label>
-                        </div>
-
-                        <div class="group relative">
-                            <input type="email" name="email" required class="peer w-full bg-transparent border-b border-white/10 py-3 text-sm text-white focus:outline-none focus:border-[#C5A059] transition-all placeholder-transparent">
-                            <label class="absolute left-0 -top-4 text-[10px] uppercase tracking-widest text-zinc-600 transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-3 peer-focus:-top-4 peer-focus:text-[#C5A059]">Email Address</label>
-                        </div>
-
-                        <div class="group relative">
-                            <input type="password" name="password" required class="peer w-full bg-transparent border-b border-white/10 py-3 text-sm text-white focus:outline-none focus:border-[#C5A059] transition-all placeholder-transparent">
-                            <label class="absolute left-0 -top-4 text-[10px] uppercase tracking-widest text-zinc-600 transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-3 peer-focus:-top-4 peer-focus:text-[#C5A059]">Password</label>
-                        </div>
-
-                        <div class="group relative">
-                            <input type="password" name="password_confirmation" required class="peer w-full bg-transparent border-b border-white/10 py-3 text-sm text-white focus:outline-none focus:border-[#C5A059] transition-all placeholder-transparent">
-                            <label class="absolute left-0 -top-4 text-[10px] uppercase tracking-widest text-zinc-600 transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-3 peer-focus:-top-4 peer-focus:text-[#C5A059]">Confirm Password</label>
+                    <div class="space-y-1 group">
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-4 group-focus-within:text-brand-600 transition-colors">Nama Lengkap</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
+                                <i data-lucide="user" class="w-5 h-5 text-slate-300 group-focus-within:text-brand-500 transition-colors"></i>
+                            </div>
+                            <input type="text" name="name" required placeholder="Nama sesuai KTP" 
+                                class="w-full pl-14 pr-5 py-4 bg-white border border-slate-100 rounded-2xl focus:outline-none focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-all text-slate-700 shadow-sm font-medium">
                         </div>
                     </div>
 
-                    <div class="pt-4">
-                        <label class="flex items-start gap-3 cursor-pointer group">
-                            <input type="checkbox" required class="mt-1 accent-[#C5A059]">
-                            <span class="text-zinc-500 text-[10px] uppercase tracking-widest leading-relaxed group-hover:text-zinc-400 transition-colors">
-                                I agree to the <a href="#" class="text-white hover:text-[#C5A059] underline underline-offset-4">Terms</a> and <a href="#" class="text-white hover:text-[#C5A059] underline underline-offset-4">Privacy Policy</a>.
+                    <div class="space-y-1 group">
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-4 group-focus-within:text-brand-600 transition-colors">Email Address</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
+                                <i data-lucide="mail" class="w-5 h-5 text-slate-300 group-focus-within:text-brand-500 transition-colors"></i>
+                            </div>
+                            <input type="email" name="email" required placeholder="name@email.com" 
+                                class="w-full pl-14 pr-5 py-4 bg-white border border-slate-100 rounded-2xl focus:outline-none focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-all text-slate-700 shadow-sm font-medium">
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="space-y-1 group">
+                            <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-4 group-focus-within:text-brand-600 transition-colors">Password</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
+                                    <i data-lucide="lock" class="w-5 h-5 text-slate-300 group-focus-within:text-brand-500 transition-colors"></i>
+                                </div>
+                                <input type="password" name="password" required placeholder="••••••••" 
+                                    class="w-full pl-14 pr-5 py-4 bg-white border border-slate-100 rounded-2xl focus:outline-none focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-all text-slate-700 shadow-sm font-medium">
+                            </div>
+                        </div>
+                        <div class="space-y-1 group">
+                            <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-4 group-focus-within:text-brand-600 transition-colors">Confirm</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-slate-300 group-focus-within:text-brand-500 transition-colors"></i>
+                                </div>
+                                <input type="password" name="password_confirmation" required placeholder="••••••••" 
+                                    class="w-full pl-14 pr-5 py-4 bg-white border border-slate-100 rounded-2xl focus:outline-none focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-all text-slate-700 shadow-sm font-medium">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <label class="flex items-start gap-3 cursor-pointer group select-none">
+                            <div class="relative flex items-center mt-0.5">
+                                <input type="checkbox" required class="peer sr-only">
+                                <div class="w-5 h-5 border-2 border-slate-200 rounded-lg bg-white peer-checked:bg-brand-600 peer-checked:border-brand-600 transition-all shadow-sm"></div>
+                                <i data-lucide="check" class="absolute w-3.5 h-3.5 text-white left-[3px] opacity-0 peer-checked:opacity-100 transition-opacity"></i>
+                            </div>
+                            <span class="text-slate-500 text-xs leading-relaxed group-hover:text-slate-600 transition-colors">
+                                Setuju dengan <a href="#" class="text-brand-600 font-bold hover:underline">Terms</a> & <a href="#" class="text-brand-600 font-bold hover:underline">Privacy Policy</a>.
                             </span>
                         </label>
                     </div>
 
-                    <button type="button" onclick="showPinOverlay()" class="w-full py-5 bg-[#C5A059] text-black text-[10px] font-bold uppercase tracking-[0.4em] hover:bg-white transition-all duration-500 shadow-xl">
-                        Apply Now
+                    <button type="button" onclick="showPinOverlay()" class="w-full py-4.5 bg-slate-900 hover:bg-brand-600 text-white rounded-2xl font-bold text-lg shadow-xl shadow-slate-200 hover:shadow-brand-500/20 transition-all duration-300 transform active:scale-[0.98] flex items-center justify-center gap-2 group">
+                        Lanjut Bikin PIN <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
                     </button>
                 </form>
+            </div>
+        </div>
 
-                <div class="text-center mt-12">
-                    <p class="text-zinc-600 text-[9px] uppercase tracking-[0.3em]">
-                        Already a member? <a href="{{ route('login') }}" class="text-white hover:text-[#C5A059] transition-colors border-b border-white/20 pb-0.5">Sign In</a>
-                    </p>
+        <div class="mt-8 text-center">
+            <p class="text-slate-400 text-sm font-medium">
+                Udah punya akun? 
+                <a href="{{ route('login') }}" class="text-brand-600 font-bold hover:text-brand-700 transition-colors ml-1 hover:underline">Login Aja</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<div id="pinOverlay" style="display: none;" class="fixed inset-0 z-[10000] bg-white/80 backdrop-blur-xl flex items-center justify-center p-6 transition-all duration-300 opacity-0">
+    <div class="w-full max-w-[450px] bg-white border border-slate-100 rounded-[2.5rem] p-10 shadow-2xl relative animate-slide-up transform translate-y-4">
+        
+        <button onclick="hidePinOverlay()" class="absolute top-6 right-6 p-2 rounded-full text-slate-400 hover:text-slate-900 hover:bg-slate-50 transition-all">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+
+        <div class="text-center mb-10">
+            <div class="w-20 h-20 bg-brand-50 rounded-[1.5rem] flex items-center justify-center mx-auto mb-6">
+                <i data-lucide="fingerprint" class="w-10 h-10 text-brand-600"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-slate-800">Buat PIN Keamanan</h2>
+            <p class="text-slate-500 text-sm mt-2">PIN 6-digit ini bakal jadi kunci brankas lo.</p>
+        </div>
+
+        <div class="space-y-8">
+            <div class="space-y-3">
+                <label class="block text-[10px] uppercase tracking-widest text-brand-600 font-bold text-center">PIN Baru</label>
+                <div class="flex justify-center">
+                    <input type="password" id="pin1" maxlength="6" inputmode="numeric" 
+                        class="w-full max-w-[280px] bg-white border-2 border-slate-100 rounded-2xl py-4 text-center text-3xl tracking-[0.8rem] font-extrabold text-slate-800 focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/5 transition-all placeholder-slate-200" placeholder="••••••">
                 </div>
             </div>
-        </div>
-    </div>
-</div>
 
-<div id="pinOverlay" style="display: none;" class="fixed inset-0 z-[10000] bg-black/90 backdrop-blur-2xl flex items-center justify-center p-6">
-    <div class="w-full max-w-[420px] bg-[#0A0A0A] border border-white/10 p-12 shadow-2xl relative animate-pop">
-        
-        <button onclick="hidePinOverlay()" class="absolute top-6 right-6 text-zinc-600 hover:text-white transition-colors">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path></svg>
-        </button>
-
-        <div class="text-center mb-12">
-            <div class="w-12 h-12 border border-[#C5A059]/30 rounded-full flex items-center justify-center mx-auto mb-6">
-                <svg class="w-5 h-5 text-[#C5A059]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-            </div>
-            <h4 class="font-serif text-2xl text-white mb-2">Vault Security PIN</h4>
-            <p class="text-zinc-500 text-[10px] uppercase tracking-widest">Buat PIN akses 6-digit Anda</p>
-        </div>
-
-        <div class="space-y-10">
-            <div class="relative">
-                <label class="block text-[9px] uppercase tracking-[0.4em] text-zinc-600 mb-4 text-center">New PIN</label>
-                <input type="password" id="pin1" maxlength="6" class="w-full bg-transparent border-b border-white/10 text-white text-center text-4xl font-serif tracking-[1.5rem] py-4 focus:outline-none focus:border-[#C5A059] transition-all placeholder-zinc-900" placeholder="••••••">
-            </div>
-
-            <div class="relative">
-                <label class="block text-[9px] uppercase tracking-[0.4em] text-zinc-600 mb-4 text-center">Confirm PIN</label>
-                <input type="password" id="pin2" maxlength="6" class="w-full bg-transparent border-b border-white/10 text-white text-center text-4xl font-serif tracking-[1.5rem] py-4 focus:outline-none focus:border-[#C5A059] transition-all placeholder-zinc-900" placeholder="••••••">
+            <div class="space-y-3">
+                <label class="block text-[10px] uppercase tracking-widest text-brand-600 font-bold text-center">Konfirmasi PIN</label>
+                <div class="flex justify-center">
+                    <input type="password" id="pin2" maxlength="6" inputmode="numeric"
+                        class="w-full max-w-[280px] bg-white border-2 border-slate-100 rounded-2xl py-4 text-center text-3xl tracking-[0.8rem] font-extrabold text-slate-800 focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/5 transition-all placeholder-slate-200" placeholder="••••••">
+                </div>
             </div>
             
-            <div id="pinError" class="text-red-500 text-[9px] uppercase tracking-widest text-center hidden">
-                PIN mismatch or insufficient digits
+            <div id="pinError" class="hidden p-3 bg-red-50 text-red-600 rounded-xl text-xs font-bold text-center flex items-center justify-center gap-2">
+                <i data-lucide="alert-circle" class="w-4 h-4"></i>
+                <span id="pinErrorText">PIN tidak cocok</span>
             </div>
         </div>
 
-        <button type="button" onclick="submitFinalForm()" id="btnFinal" class="w-full bg-[#C5A059] text-black text-[10px] font-bold uppercase tracking-[0.4em] py-5 mt-10 hover:bg-white transition-all shadow-lg">
-            Complete Application
+        <button type="button" onclick="submitFinalForm()" id="btnFinal" class="w-full mt-10 py-4 bg-brand-600 hover:bg-brand-700 text-white rounded-2xl font-bold shadow-lg shadow-brand-500/30 transition-all transform active:scale-[0.98] flex items-center justify-center gap-2">
+            Simpan & Daftar <i data-lucide="check-circle-2" class="w-5 h-5"></i>
         </button>
     </div>
 </div>
-
-<style>
-    @keyframes pop {
-        from { transform: scale(0.95); opacity: 0; }
-        to { transform: scale(1); opacity: 1; }
-    }
-    .animate-pop { animation: pop 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); }
-</style>
 
 <script>
     function showPinOverlay() {
@@ -172,29 +178,38 @@
         if (form.checkValidity()) {
             const overlay = document.getElementById('pinOverlay');
             overlay.style.display = 'flex';
-            setTimeout(() => document.getElementById('pin1').focus(), 100);
+            // Trigger animation
+            setTimeout(() => {
+                overlay.classList.remove('opacity-0');
+                document.getElementById('pin1').focus();
+            }, 10);
         } else {
             form.reportValidity();
         }
     }
 
     function hidePinOverlay() {
-        document.getElementById('pinOverlay').style.display = 'none';
+        const overlay = document.getElementById('pinOverlay');
+        overlay.classList.add('opacity-0');
+        setTimeout(() => {
+            overlay.style.display = 'none';
+        }, 300);
     }
 
     function submitFinalForm() {
         const p1 = document.getElementById('pin1').value;
         const p2 = document.getElementById('pin2').value;
         const errorDiv = document.getElementById('pinError');
+        const errorText = document.getElementById('pinErrorText');
 
         if (p1.length !== 6 || p2.length !== 6) { 
-            errorDiv.innerText = "PIN must be 6 digits";
+            errorText.innerText = "PIN harus 6 digit angka";
             errorDiv.classList.remove('hidden');
             return; 
         }
         
         if (p1 !== p2) { 
-            errorDiv.innerText = "PIN confirmation mismatch";
+            errorText.innerText = "Konfirmasi PIN tidak cocok";
             errorDiv.classList.remove('hidden');
             return; 
         }
@@ -202,6 +217,7 @@
         errorDiv.classList.add('hidden');
         const form = document.getElementById('formRegister');
         
+        // Inject PIN to form
         let pinInput = form.querySelector('input[name="pin"]');
         if (!pinInput) {
             pinInput = document.createElement('input');
@@ -212,8 +228,9 @@
         pinInput.value = p1;
 
         const btn = document.getElementById('btnFinal');
-        btn.innerText = 'PROCESSING...';
+        btn.innerHTML = '<i class="animate-spin" data-lucide="loader-2"></i> Memproses...';
         btn.disabled = true;
+        lucide.createIcons();
 
         form.submit();
     }

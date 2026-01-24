@@ -1,223 +1,194 @@
 @extends('layouts.app')
 
-@section('title', 'Executive Overview | Danaku')
+@section('title', 'Dashboard Sultan | Danaku')
 
 @section('content')
-<div class="min-h-screen pt-32 pb-20 px-6 relative overflow-hidden bg-[#050505]">
+<div class="min-h-screen pt-32 pb-20 px-6 relative overflow-hidden bg-slate-50 font-sans">
     
-    <div class="fixed inset-0 pointer-events-none z-0">
-        <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('https://grainy-gradients.vercel.app/noise.svg');"></div>
-        <div class="absolute top-[-10%] right-[-10%] w-[600px] h-[600px] bg-[#C5A059]/5 rounded-full blur-[120px]"></div>
-        <div class="absolute bottom-[-10%] left-[-10%] w-[400px] h-[400px] bg-[#C5A059]/3 rounded-full blur-[100px]"></div>
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+        <div class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob"></div>
+        <div class="absolute top-0 right-1/4 w-[500px] h-[500px] bg-brand-200 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-32 left-1/3 w-[500px] h-[500px] bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob animation-delay-4000"></div>
     </div>
 
-    <div class="max-w-7xl mx-auto relative z-10">
+    <div class="container mx-auto max-w-7xl relative z-10">
         
-        {{-- 1. EXECUTIVE HEADER --}}
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6 reveal active">
-            <div>
-                <div class="flex items-center gap-3 mb-4">
-                    <span class="w-8 h-px bg-[#C5A059]"></span>
-                    <span class="text-[#C5A059] text-[10px] font-bold uppercase tracking-[0.4em]">Management Console</span>
+        {{-- 1. HEADER SECTION --}}
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6 reveal active">
+            <div class="space-y-2">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-100 text-brand-600 text-[10px] font-bold uppercase tracking-widest">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-600 animate-pulse"></span>
+                    Command Center
                 </div>
-                <h1 class="text-4xl md:text-5xl font-serif text-white leading-tight">
-                    Welcome, <span class="italic">{{ Auth::user()->name }}</span>
+                <h1 class="text-4xl md:text-5xl font-display font-extrabold text-slate-900 tracking-tight">
+                    Halo, <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-purple-600">{{ Auth::user()->name }}!</span>
                 </h1>
             </div>
             
-            <div class="flex items-center gap-6 pb-2">
-                <div class="text-right hidden md:block">
-                    <p class="text-[9px] text-zinc-600 uppercase tracking-widest mb-1">Current Status</p>
-                    <p class="text-xs text-zinc-300 font-medium tracking-wide">Elite Member Access</p>
+            <div class="flex items-center gap-4 bg-white/80 backdrop-blur-md p-2 pr-6 rounded-2xl border border-white shadow-xl shadow-slate-200/50">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white shadow-lg">
+                    <i data-lucide="crown" class="w-6 h-6"></i>
                 </div>
-                <div class="w-12 h-12 border border-white/10 rounded-full flex items-center justify-center bg-white/5 backdrop-blur-md">
-                    <svg class="w-5 h-5 text-[#C5A059]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-width="1.5"></path></svg>
+                <div>
+                    <p class="text-[9px] text-slate-400 uppercase tracking-widest font-bold">Member Level</p>
+                    <p class="text-sm text-slate-900 font-bold">Elite Sultan ✨</p>
                 </div>
             </div>
         </div>
 
-        {{-- 2. METRICS GRID --}}
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8 mb-16 reveal active">
-            <div class="bg-[#0A0A0A] border border-white/5 p-8 rounded-sm group hover:border-[#C5A059]/30 transition-all duration-700 relative overflow-hidden">
-                <p class="text-zinc-600 text-[9px] uppercase tracking-[0.3em] mb-4">Total Principal</p>
-                <h3 class="text-xl md:text-2xl font-serif text-white tracking-wide">IDR {{ number_format($totalLoans ?? 0, 0, ',', '.') }}</h3>
-                <div class="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#C5A059]/20 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-700"></div>
+        {{-- 2. BENTO STATS GRID --}}
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12 reveal active">
+            <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm hover:shadow-xl hover:shadow-brand-500/10 transition-all duration-500 group">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="w-12 h-12 bg-brand-50 rounded-2xl flex items-center justify-center text-brand-600 group-hover:scale-110 transition-transform">
+                        <i data-lucide="wallet" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-[10px] font-bold text-slate-300 uppercase tracking-widest italic">Principal</span>
+                </div>
+                <p class="text-slate-400 text-xs font-medium mb-1">Total Limit</p>
+                <h3 class="text-2xl font-display font-bold text-slate-900 tracking-tight">IDR {{ number_format($totalLoans ?? 0, 0, ',', '.') }}</h3>
             </div>
 
-            <div class="bg-[#0A0A0A] border border-white/5 p-8 rounded-sm group hover:border-[#C5A059]/30 transition-all duration-700 relative overflow-hidden">
-                <p class="text-zinc-600 text-[9px] uppercase tracking-[0.3em] mb-4">Settled Loans</p>
-                <h3 class="text-xl md:text-2xl font-serif text-white tracking-wide">{{ $paidLoans ?? 0 }} <span class="text-zinc-700 text-sm font-sans italic ml-1">Assets</span></h3>
-                <div class="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#C5A059]/20 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-700"></div>
+            <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm hover:shadow-xl hover:shadow-green-500/10 transition-all duration-500 group">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="w-12 h-12 bg-green-50 rounded-2xl flex items-center justify-center text-green-600 group-hover:scale-110 transition-transform">
+                        <i data-lucide="check-circle" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-[10px] font-bold text-slate-300 uppercase tracking-widest italic">Success</span>
+                </div>
+                <p class="text-slate-400 text-xs font-medium mb-1">Cicilan Lunas</p>
+                <h3 class="text-2xl font-display font-bold text-slate-900 tracking-tight">{{ $paidLoans ?? 0 }} <span class="text-slate-400 text-sm font-medium">Bulan</span></h3>
             </div>
 
-            <div class="bg-[#0A0A0A] border border-white/5 p-8 rounded-sm group hover:border-[#C5A059]/30 transition-all duration-700 relative overflow-hidden">
-                <p class="text-zinc-600 text-[9px] uppercase tracking-[0.3em] mb-4">Pending Cycles</p>
-                <h3 class="text-xl md:text-2xl font-serif text-white tracking-wide">{{ $pendingPayments ?? 0 }} <span class="text-zinc-700 text-sm font-sans italic ml-1">Due</span></h3>
-                <div class="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#C5A059]/20 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-700"></div>
-            </div>
-
-            <div class="bg-[#0A0A0A] border border-white/5 p-8 rounded-sm group hover:border-[#C5A059]/30 transition-all duration-700 relative overflow-hidden">
-                <p class="text-zinc-600 text-[9px] uppercase tracking-[0.3em] mb-4">Credit Rating</p>
-                <h3 class="text-xl md:text-2xl font-serif text-[#C5A059] tracking-widest">{{ $userRating ?? '4.9' }}<span class="text-zinc-700 text-xs font-sans tracking-normal ml-1">/5.0</span></h3>
-                <div class="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#C5A059]/20 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-700"></div>
+            <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm hover:shadow-xl hover:shadow-purple-500/10 transition-all duration-500 group md:col-span-2">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="w-12 h-12 bg-purple-50 rounded-2xl flex items-center justify-center text-purple-600 group-hover:scale-110 transition-transform">
+                        <i data-lucide="star" class="w-6 h-6"></i>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-[10px] font-bold text-slate-300 uppercase tracking-widest italic">Credit Score</p>
+                        <p class="text-purple-600 font-bold text-sm">Cakep Parah ✨</p>
+                    </div>
+                </div>
+                <div class="flex items-end gap-4">
+                    <h3 class="text-4xl font-display font-extrabold text-slate-900 tracking-tight">{{ $userRating ?? '4.9' }}<span class="text-slate-300 text-xl">/5.0</span></h3>
+                    <div class="flex-1 h-2 bg-slate-100 rounded-full mb-2 overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-brand-500 to-purple-500 transition-all duration-1000" style="width: 92%"></div>
+                    </div>
+                </div>
             </div>
         </div>
 
-        {{-- 3. INTERACTIVE BENTO GRID --}}
-        <div class="grid lg:grid-cols-3 gap-8 mb-16">
+        {{-- 3. MAIN DASHBOARD CONTENT --}}
+        <div class="grid lg:grid-cols-3 gap-8 reveal active" style="transition-delay: 200ms">
             
-            <div class="reveal active">
-                <div class="bg-[#0A0A0A] border border-white/5 p-10 h-full flex flex-col justify-between hover:bg-white/[0.01] transition-all">
-                    <div>
-                        <h4 class="text-white font-serif text-xl mb-8 flex items-center gap-3">
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#C5A059]"></span>
-                            Identity Vault
-                        </h4>
-                        
-                        <div class="p-6 border border-white/5 bg-black/40 rounded-sm mb-8">
-                            <p class="text-[10px] text-zinc-500 uppercase tracking-widest mb-2">Protocol Status</p>
-                            <p class="text-sm font-serif 
-                                @if($kycStatus == 'verified') text-[#C5A059] 
-                                @elseif($kycStatus == 'pending') text-amber-500/80 
-                                @else text-zinc-500 @endif">
-                                {{ strtoupper($kycStatus ?? 'NOT SUBMITTED') }}
+            {{-- Col 1: Action Center --}}
+            <div class="space-y-6">
+                <div class="bg-slate-900 rounded-[2.5rem] p-8 text-white relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-600 rounded-full blur-3xl opacity-20 group-hover:scale-150 transition-transform"></div>
+                    <h4 class="text-xl font-bold mb-4 relative z-10 italic font-display">Gas Pinjam Lagi?</h4>
+                    <p class="text-slate-400 text-xs mb-8 relative z-10 leading-relaxed">Limit lo masih sisa banyak nih. Ambil sekarang buat checkout wishlist lo yang numpuk.</p>
+                    <a href="{{ route('loan.create') }}" class="block w-full py-4 bg-brand-600 hover:bg-brand-500 text-white rounded-2xl text-center text-xs font-bold uppercase tracking-widest transition-all relative z-10">
+                        Ajukan Pinjaman Baru 🚀
+                    </a>
+                </div>
+
+                <div class="bg-white border border-slate-100 rounded-[2.5rem] p-8 shadow-sm">
+                    <h4 class="text-slate-900 font-bold mb-6 flex items-center gap-2">
+                        <i data-lucide="shield-check" class="w-5 h-5 text-brand-600"></i>
+                        Identity Protocol
+                    </h4>
+                    <div class="p-4 bg-slate-50 rounded-2xl flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Status</span>
+                        <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-[10px] font-bold uppercase tracking-tighter">Verified</span>
+                    </div>
+                    <p class="text-[10px] text-slate-400 leading-relaxed italic">Sistem enkripsi kita ngejamin data lo gak bakal bocor ke oknum tak bertanggung jawab.</p>
+                </div>
+            </div>
+
+            {{-- Col 2 & 3: Active Portfolio & History --}}
+            <div class="lg:col-span-2 space-y-6">
+                <div class="bg-white border border-slate-100 rounded-[2.5rem] p-8 shadow-sm relative overflow-hidden">
+                    <div class="flex justify-between items-center mb-10">
+                        <h4 class="text-slate-900 font-display font-bold text-xl">Portfolio Aktif</h4>
+                        @if($latestLoan)
+                        <span class="text-[10px] font-bold px-4 py-1.5 bg-brand-50 text-brand-600 rounded-full uppercase tracking-widest border border-brand-100 animate-pulse">
+                            On Track
+                        </span>
+                        @endif
+                    </div>
+
+                    @if($latestLoan)
+                    <div class="grid md:grid-cols-2 gap-12">
+                        <div>
+                            <p class="text-slate-400 text-[10px] uppercase tracking-widest font-bold mb-2">Sisa Tagihan</p>
+                            <h2 class="text-4xl font-display font-extrabold text-slate-900 tracking-tight mb-2">IDR {{ number_format($latestLoan->amount, 0, ',', '.') }}</h2>
+                            <p class="text-slate-400 text-xs flex items-center gap-1">
+                                <i data-lucide="calendar" class="w-3 h-3"></i> Tenor: {{ $latestLoan->tenor_months }} Bulan
                             </p>
                         </div>
-                        
-                        <p class="text-xs text-zinc-500 leading-loose font-light">Verifikasi enkripsi tingkat tinggi diperlukan untuk menjaga integritas transaksi privat Anda.</p>
-                    </div>
-
-                    @if($kycStatus !== 'verified')
-                        <a href="{{ route('kyc.form') }}" class="mt-12 block text-center py-5 bg-[#C5A059] text-black text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-white transition-all duration-500">
-                            Apply Identity Protocol
-                        </a>
-                    @else
-                        <div class="mt-12 py-5 border border-[#C5A059]/30 text-[#C5A059] text-[9px] font-bold uppercase tracking-[0.4em] text-center">
-                            Standard Verified
+                        <div class="flex flex-col justify-center">
+                            <div class="flex justify-between items-end mb-2">
+                                <p class="text-slate-500 text-[10px] uppercase tracking-widest font-bold">Progress Pelunasan</p>
+                                <span class="text-brand-600 font-bold text-sm">{{ $paymentProgress ?? 0 }}%</span>
+                            </div>
+                            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden mb-6">
+                                <div class="h-full bg-gradient-to-r from-brand-600 to-purple-600 rounded-full transition-all duration-1000" style="width: {{ $paymentProgress ?? 0 }}%"></div>
+                            </div>
+                            <a href="{{ url('/cicilan') }}" class="w-full py-4 bg-slate-900 hover:bg-slate-800 text-white rounded-2xl text-center text-[10px] font-bold uppercase tracking-widest transition-all shadow-lg">
+                                Bayar Cicilan Sekarang
+                            </a>
                         </div>
+                    </div>
+                    @else
+                    <div class="text-center py-12">
+                        <div class="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-300">
+                            <i data-lucide="inbox" class="w-8 h-8"></i>
+                        </div>
+                        <p class="text-slate-500 text-sm font-medium">Belum ada pinjaman yang jalan nih, Bestie.</p>
+                    </div>
                     @endif
                 </div>
-            </div>
 
-            <div class="reveal active" style="transition-delay: 150ms">
-                <div class="bg-[#0A0A0A] border border-white/5 p-10 h-full flex flex-col justify-between hover:bg-white/[0.01] transition-all">
-                    <div>
-                        <h4 class="text-white font-serif text-xl mb-8 flex items-center gap-3">
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#C5A059]"></span>
-                            Current Portfolio
-                        </h4>
-                        
-                        @if($latestLoan)
-                            <div class="text-center py-10 border border-white/5 bg-white/[0.01] rounded-sm mb-6">
-                                <p class="text-zinc-600 text-[9px] uppercase tracking-widest mb-2">Active Principal</p>
-                                <h2 class="text-3xl font-serif text-white tracking-tight">IDR {{ number_format($latestLoan->amount, 0, ',', '.') }}</h2>
-                                <div class="mt-4 inline-block px-3 py-1 bg-[#C5A059]/10 border border-[#C5A059]/20 text-[#C5A059] text-[8px] uppercase tracking-widest">
-                                    {{ $latestLoan->status }}
-                                </div>
-                            </div>
-                        @else
-                            <div class="text-center py-16 border border-dashed border-white/10 rounded-sm mb-6">
-                                <p class="text-zinc-700 text-[10px] uppercase tracking-widest">No Active Liquidity</p>
-                            </div>
-                        @endif
-                    </div>
-
-                    <a href="{{ route('loan.create') }}" class="mt-12 block text-center py-5 border border-white/10 text-white text-[10px] font-bold uppercase tracking-[0.3em] hover:border-[#C5A059] hover:text-[#C5A059] transition-all">
-                        Request New Liquidity
-                    </a>
-                </div>
-            </div>
-
-            <div class="reveal active" style="transition-delay: 300ms">
-                <div class="bg-[#0A0A0A] border border-white/5 p-10 h-full flex flex-col justify-between hover:bg-white/[0.01] transition-all">
-                    <div>
-                        <h4 class="text-white font-serif text-xl mb-8 flex items-center gap-3">
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#C5A059]"></span>
-                            Settlement Flow
-                        </h4>
-                        
-                        <div class="mb-10">
-                            <div class="flex justify-between items-end mb-3">
-                                <p class="text-zinc-600 text-[9px] uppercase tracking-widest">Completion Progress</p>
-                                <p class="text-white text-xs font-serif italic">{{ $paymentProgress ?? 0 }}%</p>
-                            </div>
-                            <div class="w-full h-[2px] bg-white/5 overflow-hidden">
-                                <div class="h-full bg-[#C5A059] transition-all duration-1000 ease-in-out" style="width: {{ $paymentProgress ?? 0 }}%"></div>
-                            </div>
-                        </div>
-
-                        @if($pendingPayments > 0)
-                            <div class="flex items-start gap-4 p-5 bg-red-500/[0.03] border border-red-500/10">
-                                <div class="w-1.5 h-1.5 rounded-full bg-red-500 mt-1.5 animate-pulse"></div>
-                                <p class="text-[11px] text-zinc-500 leading-relaxed">
-                                    <span class="text-red-400 font-bold uppercase tracking-wider block mb-1">Payment Required</span>
-                                    Segera selesaikan {{ $pendingPayments }} cicilan tertunda untuk menjaga skor kredit Anda.
-                                </p>
-                            </div>
-                        @else
-                            <div class="flex items-start gap-4 p-5 bg-green-500/[0.03] border border-green-500/10">
-                                <div class="w-1.5 h-1.5 rounded-full bg-green-500 mt-1.5"></div>
-                                <p class="text-[11px] text-zinc-500 leading-relaxed uppercase tracking-widest">Account in Perfect Standing</p>
-                            </div>
-                        @endif
-                    </div>
-
-                    <a href="{{ url('/cicilan') }}" class="mt-12 block text-center py-5 {{ $pendingPayments > 0 ? 'bg-white text-black' : 'bg-white/5 text-zinc-400' }} text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-[#C5A059] hover:text-black transition-all">
-                        Execute Settlement
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        {{-- 4. ARCHIVE TABLE --}}
-        <div class="reveal active" style="transition-delay: 450ms">
-            <div class="flex justify-between items-center mb-8 border-b border-white/5 pb-6">
-                <h4 class="text-white font-serif text-xl italic">Historical Archives</h4>
-                <div class="px-4 py-1 border border-white/5 rounded-full text-[9px] text-zinc-600 uppercase tracking-widest">
-                    {{ $loanCount ?? 0 }} Records Found
-                </div>
-            </div>
-
-            <div class="bg-[#0A0A0A] border border-white/5 overflow-hidden rounded-sm">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="bg-white/[0.02]">
-                                <th class="p-6 text-[10px] font-bold uppercase tracking-[0.3em] text-zinc-600 border-b border-white/5">Reference</th>
-                                <th class="p-6 text-[10px] font-bold uppercase tracking-[0.3em] text-zinc-600 border-b border-white/5">Allocation Date</th>
-                                <th class="p-6 text-[10px] font-bold uppercase tracking-[0.3em] text-zinc-600 border-b border-white/5">Principal</th>
-                                <th class="p-6 text-[10px] font-bold uppercase tracking-[0.3em] text-zinc-600 border-b border-white/5">Cycle</th>
-                                <th class="p-6 text-[10px] font-bold uppercase tracking-[0.3em] text-zinc-600 border-b border-white/5">Status</th>
-                                <th class="p-6 text-[10px] font-bold uppercase tracking-[0.3em] text-zinc-600 border-b border-white/5 text-right">Operation</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-white/5 text-xs">
-                            @forelse ($loans as $loan)
-                                <tr class="hover:bg-white/[0.01] transition-colors group">
-                                    <td class="p-6 font-mono text-zinc-400">#{{ str_pad($loan->id, 6, '0', STR_PAD_LEFT) }}</td>
-                                    <td class="p-6 text-zinc-500 tracking-wide">{{ $loan->created_at->format('d M, Y') }}</td>
-                                    <td class="p-6 text-white font-serif">IDR {{ number_format($loan->amount, 0, ',', '.') }}</td>
-                                    <td class="p-6 text-zinc-500 uppercase tracking-widest">{{ $loan->tenor_months }} Mo.</td>
-                                    <td class="p-6">
-                                        <span class="text-[9px] font-bold uppercase tracking-[0.2em]
-                                            @if($loan->status == 'approved') text-green-500 
-                                            @elseif($loan->status == 'pending_review') text-amber-500/80 
-                                            @elseif($loan->status == 'rejected') text-red-500/80 
-                                            @else text-zinc-600 @endif">
-                                            {{ str_replace('_', ' ', $loan->status) }}
+                <div class="bg-white border border-slate-100 rounded-[2.5rem] p-8 shadow-sm">
+                    <h4 class="text-slate-900 font-display font-bold text-xl mb-8">Arsip Transaksi</h4>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead class="border-b border-slate-50">
+                                <tr>
+                                    <th class="pb-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">ID</th>
+                                    <th class="pb-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Nominal</th>
+                                    <th class="pb-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Status</th>
+                                    <th class="pb-4 text-right text-[10px] font-bold text-slate-400 uppercase tracking-widest">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-50">
+                                @forelse ($loans as $loan)
+                                <tr class="group hover:bg-slate-50/50 transition-colors">
+                                    <td class="py-4 font-mono text-xs text-slate-400">#{{ str_pad($loan->id, 6, '0', STR_PAD_LEFT) }}</td>
+                                    <td class="py-4 text-sm font-bold text-slate-900">IDR {{ number_format($loan->amount, 0, ',', '.') }}</td>
+                                    <td class="py-4">
+                                        <span class="text-[9px] font-bold uppercase tracking-tighter px-2.5 py-1 rounded-full
+                                            @if($loan->status == 'approved') bg-green-50 text-green-600 
+                                            @elseif($loan->status == 'pending_review') bg-orange-50 text-orange-600 
+                                            @else bg-slate-50 text-slate-400 @endif">
+                                            {{ $loan->status }}
                                         </span>
                                     </td>
-                                    <td class="p-6 text-right">
-                                        <button class="text-[9px] font-bold uppercase tracking-widest text-zinc-700 hover:text-[#C5A059] transition-colors">View Report</button>
+                                    <td class="py-4 text-right">
+                                        <button class="text-brand-600 hover:text-brand-700 transition-colors">
+                                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                                        </button>
                                     </td>
                                 </tr>
-                            @empty
+                                @empty
                                 <tr>
-                                    <td colspan="6" class="p-24 text-center text-zinc-700 text-[10px] uppercase tracking-[0.5em] italic">No transaction records detected.</td>
+                                    <td colspan="4" class="py-12 text-center text-slate-400 text-xs italic tracking-widest">No data available.</td>
                                 </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
@@ -226,31 +197,33 @@
 </div>
 
 <style>
-    /* Table Fixes */
+    /* Table Styling Fixes */
     table { width: 100%; border-spacing: 0; }
     
-    /* Animation selaras app.blade */
+    /* Reveal Animation (Sesuai app.blade) */
     .reveal { opacity: 0; transform: translateY(20px); transition: all 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
     .reveal.active { opacity: 1; transform: translateY(0); }
 
-    /* Hide horizontal scrollbar but allow scroll */
-    .overflow-x-auto {
-        scrollbar-width: none; /* Firefox */
-        -ms-overflow-style: none;  /* IE and Edge */
-    }
-    .overflow-x-auto::-webkit-scrollbar { display: none; } /* Chrome, Safari and Opera */
+    /* Custom scrollbar untuk mobile table */
+    .overflow-x-auto::-webkit-scrollbar { height: 6px; }
+    .overflow-x-auto::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
+    .overflow-x-auto::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    .overflow-x-auto::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 </style>
 @endsection
 
 @push('scripts')
 <script>
     document.addEventListener('DOMContentLoaded', () => {
-        // Trigger reveal manual untuk dashboard item agar tidak telat muncul
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // Staggered Reveal Effect
         const reveals = document.querySelectorAll('.reveal');
         reveals.forEach((el, index) => {
             setTimeout(() => {
                 el.classList.add('active');
-            }, 300 + (index * 100)); // Mulai muncul setelah animasi Danaku selesai
+            }, 300 + (index * 150)); 
         });
     });
 </script>

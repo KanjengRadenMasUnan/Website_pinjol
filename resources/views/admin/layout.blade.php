@@ -1,237 +1,672 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="en" class="h-100">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Danaku - Solusi Finansial Cerdas')</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>@yield('title', 'Admin Panel')</title>
     
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#eff6ff',
-                            100: '#dbeafe',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                            900: '#1e3a8a',
-                        }
-                    },
-                    boxShadow: {
-                        'soft': '0 10px 40px -10px rgba(0, 0, 0, 0.08)',
-                        'glow': '0 0 20px rgba(37, 99, 235, 0.3)',
-                    },
-                    animation: {
-                        'marquee': 'marquee 40s linear infinite',
-                        'float': 'float 6s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        marquee: {
-                            '0%': { transform: 'translateX(0%)' },
-                            '100%': { transform: 'translateX(-100%)' },
-                        },
-                        float: {
-                            '0%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-10px)' },
-                            '100%': { transform: 'translateY(0px)' },
-                        }
-                    },
-                    screens: {
-                        '3xl': '1920px', // Custom breakpoint untuk layar lebar
-                    }
-                }
-            }
-        }
-    </script>
-
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; }
-        h1, h2, h3, h4, h5, h6 { font-family: 'Plus Jakarta Sans', sans-serif; }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #f1f5f9; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-
-        /* Hide scrollbar for marquee container */
-        .hide-scrollbar::-webkit-scrollbar { display: none; }
-
-        /* Glassmorphism */
-        .glass {
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.5);
+        :root {
+            --primary-color: #4361ee;
+            --primary-light: #e6ebff;
+            --secondary-color: #6c757d;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --info-color: #17a2b8;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --border-radius: 12px;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
         }
         
-        /* Slider Styling */
-        input[type=range] {
-            -webkit-appearance: none;
-            background: transparent;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-        input[type=range]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            height: 24px;
-            width: 24px;
-            border-radius: 50%;
-            background: #2563eb;
-            border: 3px solid #fff;
-            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
-            margin-top: -10px;
-            cursor: pointer;
-            transition: transform 0.1s;
+        
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
         }
-        input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.1); }
-        input[type=range]::-webkit-slider-runnable-track {
+        
+        /* Main Layout Structure */
+        .app-wrapper {
+            display: flex;
+            min-height: 100vh;
             width: 100%;
-            height: 6px;
+        }
+        
+        /* Sidebar */
+        .app-sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+        
+        .sidebar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .sidebar-brand:hover {
+            color: white;
+            opacity: 0.9;
+        }
+        
+        .sidebar-nav {
+            padding: 20px 0;
+            flex: 1;
+            overflow-y: auto;
+        }
+        
+        .nav-item {
+            margin-bottom: 4px;
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.8);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            border-left: 3px solid transparent;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-left-color: var(--primary-color);
+        }
+        
+        .nav-link.active {
+            background: rgba(67, 97, 238, 0.2);
+            color: white;
+            border-left-color: var(--primary-color);
+        }
+        
+        .nav-link i {
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+        }
+        
+        .nav-badge {
+            margin-left: auto;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            min-width: 20px;
+        }
+        
+        /* Main Content Area */
+        .app-main {
+            flex: 1;
+            margin-left: 260px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            transition: margin-left 0.3s ease;
+        }
+        
+        /* Top Navigation Bar */
+        .app-navbar {
+            background: white;
+            padding: 0 30px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .sidebar-toggle {
+            background: none;
+            border: none;
+            color: var(--secondary-color);
+            font-size: 20px;
             cursor: pointer;
-            background: #e2e8f0;
-            border-radius: 99px;
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.2s;
+            display: none;
         }
-
-        /* --- INTELLIGENT SCALING LOGIC --- */
-        html {
-            font-size: 16px; /* Base size untuk laptop standar (1366px / scaling 125-150%) */
+        
+        .sidebar-toggle:hover {
+            background: var(--primary-light);
+            color: var(--primary-color);
         }
-
-        /* Layar menengah (Laptop Hi-Res Scaling Rendah) */
-        @media (min-width: 1440px) {
-            html {
-                font-size: 18px; /* Zoom 112.5% */
+        
+        .page-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin: 0;
+        }
+        
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .user-dropdown {
+            position: relative;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .user-avatar:hover {
+            transform: scale(1.05);
+        }
+        
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid #e2e8f0;
+            min-width: 200px;
+            z-index: 1000;
+            margin-top: 10px;
+            animation: slideDown 0.2s ease;
+        }
+        
+        .dropdown-menu.show {
+            display: block;
+        }
+        
+        .dropdown-item {
+            padding: 10px 16px;
+            color: #334155;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background-color 0.2s;
+        }
+        
+        .dropdown-item:hover {
+            background-color: #f8fafc;
+            color: var(--primary-color);
+        }
+        
+        .dropdown-divider {
+            height: 1px;
+            background-color: #e2e8f0;
+            margin: 8px 0;
+        }
+        
+        /* Content Container */
+        .content-container {
+            flex: 1;
+            padding: 30px;
+            background: #f8fafc;
+            min-height: calc(100vh - 70px);
+        }
+        
+        .content-wrapper {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* Centered Layout Utilities */
+        .centered-layout {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .section-centered {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .card-centered {
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+        
+        /* Card Styles */
+        .card {
+            background: white;
+            border-radius: var(--border-radius);
+            border: 1px solid #e2e8f0;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+        
+        .card-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid #e2e8f0;
+            background: white;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+        }
+        
+        .card-body {
+            padding: 24px;
+        }
+        
+        /* Sidebar Footer */
+        .sidebar-footer {
+            padding: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+        
+        .user-info {
+            padding: 10px 0;
+        }
+        
+        .user-avatar.small {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 10px;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(10px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
             }
         }
-
-        /* Layar Desktop Full HD (1920px Scaling 100%) */
-        @media (min-width: 1920px) {
-            html {
-                font-size: 20px; /* Zoom 125% - Membuat konten terlihat pas di monitor besar */
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
             }
         }
-
-        /* Layar 2K/4K */
-        @media (min-width: 2560px) {
-            html {
-                font-size: 24px; /* Zoom 150% */
+        
+        .animate-fade {
+            animation: fadeIn 0.4s ease;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .app-sidebar {
+                transform: translateX(-100%);
             }
+            
+            .app-sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .app-main {
+                margin-left: 0;
+            }
+            
+            .sidebar-toggle {
+                display: block;
+            }
+            
+            .content-container {
+                padding: 20px;
+            }
+            
+            .app-navbar {
+                padding: 0 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .app-navbar {
+                height: 60px;
+                padding: 0 15px;
+            }
+            
+            .page-title {
+                font-size: 1.25rem;
+            }
+            
+            .content-container {
+                padding: 15px;
+            }
+            
+            .sidebar-brand span {
+                display: none;
+            }
+            
+            .sidebar-header {
+                padding: 20px 15px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .content-container {
+                padding: 10px;
+            }
+            
+            .page-title {
+                font-size: 1.1rem;
+            }
+        }
+        
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+        
+        /* Custom utilities */
+        .badge {
+            font-size: 0.75em;
+            font-weight: 600;
+            padding: 4px 8px;
+        }
+        
+        .ms-auto {
+            margin-left: auto;
+        }
+        
+        .text-danger {
+            color: var(--danger-color) !important;
+        }
+        
+        .text-muted {
+            color: #64748b !important;
+        }
+        
+        .small {
+            font-size: 0.875rem;
+        }
+        
+        .mb-0 {
+            margin-bottom: 0 !important;
+        }
+        
+        .mb-2 {
+            margin-bottom: 0.5rem !important;
         }
     </style>
+    
+    @stack('styles')
 </head>
-<body class="text-slate-600 antialiased overflow-x-hidden selection:bg-brand-600 selection:text-white">
-
-    <!-- Navbar (Floating) -->
-    <nav class="fixed w-full z-50 top-4 px-4">
-        <div class="container mx-auto max-w-6xl 2xl:max-w-7xl transition-all duration-300">
-            <div class="glass rounded-full px-6 py-3 flex justify-between items-center shadow-soft">
-                <!-- Logo -->
-                <a href="{{ url('/') }}" class="flex items-center gap-2 group">
-                    <div class="w-9 h-9 bg-brand-600 rounded-full flex items-center justify-center text-white shadow-lg shadow-brand-600/20 transition-transform group-hover:scale-110">
-                        <i data-lucide="wallet" class="w-5 h-5"></i>
-                    </div>
-                    <span class="text-lg font-bold text-slate-900 tracking-tight group-hover:text-brand-600 transition-colors">Danaku</span>
+<body>
+    <div class="app-wrapper">
+        <!-- Sidebar -->
+        <aside class="app-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="{{ route('admin.dashboard') }}" class="sidebar-brand">
+                    <i class="bi bi-shield-check"></i>
+                    <span>AdminPanel</span>
                 </a>
-
-                <!-- Desktop Menu -->
-                <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
-                    <a href="#keunggulan" class="hover:text-brand-600 transition-colors">Kenapa Kita?</a>
-                    <a href="#simulasi" class="hover:text-brand-600 transition-colors">Itung Dulu</a>
-                    <a href="#testimoni" class="hover:text-brand-600 transition-colors">Kata Bestie</a>
-                    <a href="#faq" class="hover:text-brand-600 transition-colors">Kepo?</a>
-                </div>
-
-                <!-- CTA -->
-                <div class="flex items-center gap-4">
-                    <a href="{{ url('/login') }}" class="text-sm font-semibold text-slate-900 hover:text-brand-600 hidden sm:block">Login</a>
-                    <a href="{{ url('/register') }}" class="bg-slate-900 hover:bg-slate-800 text-white px-5 py-2 rounded-full text-sm font-semibold transition-all shadow-lg shadow-slate-900/20 flex items-center gap-2">
-                        Gas Daftar 🚀
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-item">
+                    <a href="{{ route('admin.dashboard') }}" class="nav-link {{ Request::routeIs('admin.dashboard') ? 'active' : '' }}">
+                        <i class="bi bi-speedometer2"></i>
+                        <span>Dashboard</span>
+                    </a>
+    </div>
+                
+                <div class="nav-item">
+                    <a href="{{ route('admin.kyc.index') }}" class="nav-link {{ Request::routeIs('admin.kyc.*') ? 'active' : '' }}">
+                        <i class="bi bi-person-badge"></i>
+                        <span>KYC Verification</span>
+                        @if(($kycPendingCount ?? 0) > 0)
+                            <span class="badge bg-danger nav-badge">{{ $kycPendingCount }}</span>
+                        @endif
                     </a>
                 </div>
+                
+                <div class="nav-item">
+                    <a href="{{ route('admin.loans.index') }}" class="nav-link {{ Request::routeIs('admin.loans.*') ? 'active' : '' }}">
+                        <i class="bi bi-cash-coin"></i>
+                        <span>Loan Management</span>
+                        @if(($loansPendingCount ?? 0) > 0)
+                            <span class="badge bg-warning nav-badge">{{ $loansPendingCount }}</span>
+                        @endif
+                    </a>
+                </div>
+                
+                <div class="nav-item">
+                    <a href="{{ route('admin.reports.index') }}" class="nav-link {{ Request::routeIs('admin.reports.*') ? 'active' : '' }}">
+                        <i class="bi bi-graph-up"></i>
+                        <span>Reports</span>
+                    </a>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar small">
+                        {{ strtoupper(substr(Auth::guard('admin')->user()->name ?? 'A', 0, 1)) }}
+                    </div>
+                    <p class="mb-0 small">{{ Auth::guard('admin')->user()->name ?? 'Admin' }}</p>
+                    <p class="mb-0 text-muted small">{{ Auth::guard('admin')->user()->email ?? 'admin@example.com' }}</p>
+                </div>
             </div>
-        </div>
-    </nav>
-
-    <!-- Main Content -->
-    <main>
-        @yield('content')
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-white border-t border-slate-100 pt-16 pb-8">
-        <div class="container mx-auto px-6 2xl:px-12 transition-all duration-300">
-            <div class="flex flex-col md:flex-row justify-between gap-12 mb-16">
-                <div class="max-w-xs">
-                    <a href="#" class="flex items-center gap-2 mb-6">
-                        <div class="w-8 h-8 bg-brand-600 rounded-full flex items-center justify-center text-white">
-                            <i data-lucide="wallet" class="w-4 h-4"></i>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="app-main">
+            <!-- Top Navigation -->
+            <header class="app-navbar">
+                <div class="navbar-left">
+                    <button class="sidebar-toggle" id="sidebarToggle">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <h1 class="page-title">@yield('page-title', 'Dashboard')</h1>
+                </div>
+                
+                <div class="navbar-right">
+                    <div class="user-dropdown">
+                        <div class="user-avatar" id="userMenuToggle">
+                            {{ strtoupper(substr(Auth::guard('admin')->user()->name ?? 'A', 0, 1)) }}
                         </div>
-                        <span class="text-xl font-bold text-slate-900">Danaku</span>
-                    </a>
-                    <p class="text-slate-500 text-sm leading-relaxed">
-                        Solusi finansial buat generasi masa kini yang anti ribet. Cepet, aman, dan pastinya bikin hidup lo makin mudah.
-                    </p>
+                        <div class="dropdown-menu" id="userMenu">
+                            <a class="dropdown-item" href="#">
+                                <i class="bi bi-person me-2"></i> Profile
+                            </a>
+                            <a class="dropdown-item" href="#">
+                                <i class="bi bi-gear me-2"></i> Settings
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item text-danger" href="{{ route('admin.logout') }}">
+                                <i class="bi bi-box-arrow-right me-2"></i> Logout
+                            </a>
+                        </div>
+                    </div>
                 </div>
-
-                <div class="flex flex-wrap gap-12 sm:gap-24">
-                    <div>
-                        <h4 class="font-bold text-slate-900 mb-6 text-sm uppercase tracking-wide">Produk</h4>
-                        <ul class="space-y-3 text-sm text-slate-500">
-                            <li><a href="#" class="hover:text-brand-600 transition-colors">Pinjaman Tunai</a></li>
-                            <li><a href="#" class="hover:text-brand-600 transition-colors">PayLater</a></li>
-                            <li><a href="#" class="hover:text-brand-600 transition-colors">Dana Usaha</a></li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-slate-900 mb-6 text-sm uppercase tracking-wide">Kepoin Kita</h4>
-                        <ul class="space-y-3 text-sm text-slate-500">
-                            <li><a href="#" class="hover:text-brand-600 transition-colors">Tentang Kami</a></li>
-                            <li><a href="#" class="hover:text-brand-600 transition-colors">Karir</a></li>
-                            <li><a href="#" class="hover:text-brand-600 transition-colors">Hubungi Kami</a></li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-slate-900 mb-6 text-sm uppercase tracking-wide">Legalitas</h4>
-                        <ul class="space-y-3 text-sm text-slate-500">
-                            <li><a href="#" class="hover:text-brand-600 transition-colors">Syarat & Ketentuan</a></li>
-                            <li><a href="#" class="hover:text-brand-600 transition-colors">Kebijakan Privasi</a></li>
-                            <li><a href="#" class="hover:text-brand-600 transition-colors">Lisensi OJK</a></li>
-                        </ul>
-                    </div>
+            </header>
+            
+            <!-- Content Area -->
+            <div class="content-container">
+                <div class="content-wrapper">
+                    @yield('content')
                 </div>
             </div>
-
-            <div class="border-t border-slate-100 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-400">
-                <p>&copy; 2024 PT Danaku Teknologi Indonesia. All rights reserved.</p>
-                <div class="flex items-center gap-2 mt-4 md:mt-0">
-                    <span class="w-2 h-2 rounded-full bg-green-500"></span>
-                    <span>System Operational</span>
-                </div>
-            </div>
-        </div>
-    </footer>
-
+        </main>
+    </div>
+    
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
     <script>
-        // Init Icons
-        lucide.createIcons();
+        // Toggle Sidebar
+        document.getElementById('sidebarToggle').addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            document.getElementById('sidebar').classList.toggle('active');
+        });
+        
+        // Toggle User Menu
+        const userMenuToggle = document.getElementById('userMenuToggle');
+        const userMenu = document.getElementById('userMenu');
+        
+        userMenuToggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            userMenu.classList.toggle('show');
+        });
+        
+        // Close menus when clicking outside
+        document.addEventListener('click', function(e) {
+            // Close user menu
+            if (userMenu && !userMenu.contains(e.target) && e.target !== userMenuToggle) {
+                userMenu.classList.remove('show');
+            }
+            
+            // Close sidebar on mobile when clicking outside
+            const sidebar = document.getElementById('sidebar');
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            
+            if (window.innerWidth <= 992 && 
+                sidebar && 
+                sidebar.classList.contains('active') &&
+                !sidebar.contains(e.target) && 
+                e.target !== sidebarToggle &&
+                !sidebarToggle.contains(e.target)) {
+                sidebar.classList.remove('active');
+            }
+        });
+        
+        // Update active nav based on current URL
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPath = window.location.pathname;
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                if (href && currentPath.startsWith(href.replace(/\/+$/, ''))) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Add fade animation to new content
+        const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                if (mutation.type === 'childList') {
+                    mutation.addedNodes.forEach(function(node) {
+                        if (node.nodeType === 1 && node.classList) {
+                            node.classList.add('animate-fade');
+                        }
+                    });
+                }
+            });
+        });
+        
+        const contentWrapper = document.querySelector('.content-wrapper');
+        if (contentWrapper) {
+            observer.observe(contentWrapper, {
+                childList: true,
+                subtree: true
+            });
+        }
+        
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            const sidebar = document.getElementById('sidebar');
+            if (window.innerWidth > 992 && sidebar) {
+                sidebar.classList.remove('active');
+            }
+        });
+        
+        // Initialize tooltips
+        document.addEventListener('DOMContentLoaded', function() {
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            var tooltipList = tooltipTriggerList.map(function(tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        });
     </script>
-
-    <!-- Page Specific Scripts -->
+    
     @stack('scripts')
 </body>
 </html>
