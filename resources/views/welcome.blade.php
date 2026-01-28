@@ -21,8 +21,8 @@
             </div>
 
             <h1 data-aos="fade-up" data-aos-delay="100" class="text-5xl md:text-7xl font-extrabold text-slate-900 leading-tight tracking-tight mb-6">
-                Butuh Dana Cepat? <br>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-purple-600 to-brand-600 bg-300% animate-gradient">Danaku-in Aja.</span>
+                Butuh Dana Cepet Buat Flexing? <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-purple-600 to-brand-600 bg-300% animate-gradient">Pake Danaku Aja.</span>
             </h1>
 
             <p data-aos="fade-up" data-aos-delay="200" class="text-lg md:text-xl text-slate-500 mb-10 max-w-2xl mx-auto leading-relaxed">
@@ -151,7 +151,7 @@
                         <i data-lucide="percent" class="w-6 h-6"></i>
                     </div>
                     <h3 class="text-xl font-bold text-slate-900 mb-2">Bunga Cincai & Flat</h3>
-                    <p class="text-slate-500 text-sm">Mulai dari 0.8% doang. Transparan banget.</p>
+                    <p class="text-slate-500 text-sm">Bunga bersahabat banget nggak kaya pinjol lain.</p>
                 </div>
 
                 <div data-aos="fade-up" data-aos-delay="300" class="rounded-[2rem] bg-gradient-to-br from-brand-600 to-purple-600 p-8 text-white relative overflow-hidden group hover:shadow-xl hover:shadow-purple-600/30 transition-all duration-500 hover:-translate-y-2 cursor-default">

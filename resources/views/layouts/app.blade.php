@@ -342,7 +342,7 @@
             </div>
 
             <div class="border-t border-slate-100 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-400 gap-4">
-                <p>&copy; 2024 PT Danaku Teknologi Indonesia. Terdaftar & Diawasi OJK.</p>
+                <p>&copy; 2026 PT Danaku Teknologi Indonesia. Terdaftar & Diawasi OJK.</p>
                 <div class="flex items-center gap-6">
                     <span class="flex items-center gap-2">
                         <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>

@@ -1,507 +1,293 @@
 @extends('layouts.app')
 
-@section('title', 'Reset Password | Danaku - Pinjaman Digital')
+@section('title', 'Reset Password | Danaku')
 
 @section('content')
-<div class="section-padding bg-gradient-light">
-    <div class="container">
-        <div class="row justify-content-center align-items-center g-5">
-            
-            {{-- Left Side: Info & Guide --}}
-            <div class="col-lg-5" data-aos="fade-right">
-                <div class="pe-lg-4">
-                    <a href="{{ url('/') }}" class="brand-elegant mb-4 d-inline-block text-decoration-none">
-                        <div class="brand-icon">
-                            <i class="fas fa-piggy-bank"></i>
-                        </div>
-                        <span class="brand-text">Dana<span>ku</span></span>
-                    </a>
-                    
-                    <h2 class="fw-bold mb-4">
-                        <span class="text-dark">Buat Password</span><br>
-                        <span class="text-gradient">Baru</span>
-                    </h2>
-                    
-                    <p class="text-gray-600 mb-4">
-                        Buat password baru yang kuat untuk keamanan akun Anda.
-                    </p>
+<style>
+    /* Menggunakan style template baru agar konsisten */
+    .glass-panel {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+    }
 
-                    {{-- Password Requirements --}}
-                    <div class="mb-4">
-                        <h6 class="fw-bold mb-3 text-gray-800">
-                            <i class="fas fa-lock me-2 text-primary"></i> Password yang Aman
-                        </h6>
-                        <div class="d-flex align-items-start mb-2">
-                            <div class="requirement-check me-3">
-                                <i class="fas fa-check-circle text-gray-300"></i>
-                            </div>
-                            <div>
-                                <small class="text-gray-600">Minimal 8 karakter</small>
-                            </div>
-                        </div>
-                        <div class="d-flex align-items-start mb-2">
-                            <div class="requirement-check me-3">
-                                <i class="fas fa-check-circle text-gray-300"></i>
-                            </div>
-                            <div>
-                                <small class="text-gray-600">Huruf besar & kecil</small>
-                            </div>
-                        </div>
-                        <div class="d-flex align-items-start mb-2">
-                            <div class="requirement-check me-3">
-                                <i class="fas fa-check-circle text-gray-300"></i>
-                            </div>
-                            <div>
-                                <small class="text-gray-600">Minimal 1 angka</small>
-                            </div>
-                        </div>
-                        <div class="d-flex align-items-start">
-                            <div class="requirement-check me-3">
-                                <i class="fas fa-check-circle text-gray-300"></i>
-                            </div>
-                            <div>
-                                <small class="text-gray-600">Unik dan mudah diingat</small>
-                            </div>
-                        </div>
-                    </div>
+    .glass-input {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(4px);
+        border: 1px solid rgba(203, 213, 225, 0.6);
+        transition: all 0.3s ease;
+    }
+    .glass-input:focus {
+        background: white;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    }
+    .glass-input:read-only {
+        background: rgba(241, 245, 249, 0.5); /* Slate-100 opacity */
+        cursor: not-allowed;
+        color: #64748b;
+    }
 
-                    {{-- Security Note --}}
-                    <div class="bg-white rounded-elegant p-4 shadow-sm">
-                        <h6 class="fw-bold mb-3 text-gray-800">
-                            <i class="fas fa-shield-alt me-2 text-accent"></i> Keamanan Akun
-                        </h6>
-                        <p class="text-gray-600 small mb-0">
-                            Setelah reset password, Anda akan logout dari semua perangkat. Login kembali dengan password baru.
-                        </p>
-                    </div>
+    .btn-shine {
+        position: relative;
+        overflow: hidden;
+    }
+    .btn-shine::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(to right, transparent, rgba(255,255,255,0.3), transparent);
+        transform: skewX(-25deg);
+        animation: shine 3s infinite;
+    }
+    @keyframes shine {
+        100% { left: 125%; }
+    }
+</style>
+
+<div class="fixed inset-0 overflow-hidden -z-10 pointer-events-none">
+    <div class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob"></div>
+    <div class="absolute top-0 right-1/4 w-[500px] h-[500px] bg-brand-200 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob animation-delay-2000"></div>
+    <div class="absolute -bottom-32 left-1/3 w-[500px] h-[500px] bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob animation-delay-4000"></div>
+</div>
+
+<div class="flex-grow flex items-center justify-center p-4 pt-32 pb-12 min-h-screen">
+    <div class="w-full max-w-5xl glass-panel rounded-[2.5rem] shadow-2xl overflow-hidden flex flex-col md:flex-row min-h-[600px] relative">
+        
+        <div class="hidden md:flex w-5/12 relative flex-col justify-between p-10 bg-gradient-to-br from-white/40 to-white/10 overflow-hidden border-r border-white/50">
+            <div class="relative z-10 mt-10">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/60 border border-white text-brand-600 text-[10px] font-bold shadow-sm mb-4">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                    Secure Reset
                 </div>
+                <h2 class="text-4xl font-extrabold font-display text-slate-900 leading-tight mb-4">
+                    Buat Password <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-purple-600">Baru Yuk! 🔒</span>
+                </h2>
+                <p class="text-slate-500 text-sm leading-relaxed max-w-xs">
+                    Pastikan password baru lo kuat, unik, dan susah ditebak sama mantan.
+                </p>
             </div>
 
-            {{-- Right Side: Reset Form --}}
-            <div class="col-lg-5" data-aos="fade-left" data-aos-delay="200">
-                <div class="card border-0 shadow-elegant p-4 p-md-5 rounded-elegant">
-                    <div class="text-center mb-4">
-                        <div class="reset-icon mx-auto mb-3 bg-gradient-primary text-white d-inline-flex align-items-center justify-content-center rounded-circle" 
-                             style="width: 60px; height: 60px;">
-                            <i class="fas fa-unlock-alt fa-lg"></i>
-                        </div>
-                        <h3 class="fw-bold text-gradient mb-2">Reset Password</h3>
-                        <p class="text-gray-500 small">Buat password baru untuk akun Anda</p>
+            <div class="relative z-10 w-full mt-auto mb-10 group cursor-default">
+                <div class="absolute inset-0 bg-brand-500/20 blur-2xl rounded-full transform translate-y-4"></div>
+                <div class="relative bg-white/40 backdrop-blur-xl border border-white/60 p-5 rounded-2xl shadow-xl hover:scale-105 transition-transform duration-500 animate-float">
+                    <div class="flex items-center gap-3 mb-4">
+                         <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-500 to-indigo-600 flex items-center justify-center text-white shadow-lg">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                         </div>
+                         <h3 class="text-sm font-bold text-slate-800">Tips Password Aman</h3>
                     </div>
+                    
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 text-xs text-slate-600 requirement-check">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-slate-300 transition-colors"></i>
+                            <span>Minimal 8 karakter</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-xs text-slate-600 requirement-check">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-slate-300 transition-colors"></i>
+                            <span>Huruf Besar & Kecil</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-xs text-slate-600 requirement-check">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-slate-300 transition-colors"></i>
+                            <span>Minimal 1 Angka</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-40"></div>
+        </div>
 
-                    @if (session('status'))
-                        <div class="alert alert-success border-0 rounded-elegant mb-4" role="alert">
-                            <div class="d-flex align-items-center">
-                                <i class="fas fa-check-circle me-2"></i>
-                                <div>{{ session('status') }}</div>
-                            </div>
-                        </div>
-                    @endif
+        <div class="w-full md:w-7/12 p-8 md:p-14 bg-white/60 relative flex flex-col justify-center">
+            
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold font-display text-slate-900">Reset Password 🔐</h2>
+                <p class="text-slate-500 mt-2 text-sm">Masukin password baru untuk akun lo.</p>
+            </div>
 
-                    @if ($errors->any())
-                        <div class="alert alert-danger border-0 rounded-elegant mb-4" role="alert">
-                            <div class="d-flex align-items-start">
-                                <i class="fas fa-exclamation-circle mt-1 me-2"></i>
-                                <div>
-                                    <small class="fw-semibold d-block mb-1">Periksa kesalahan:</small>
-                                    <ul class="mb-0 ps-3 small">
-                                        @foreach ($errors->all() as $error)
-                                            <li>{{ $error }}</li>
-                                        @endforeach
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    @endif
+            @if (session('status'))
+                <div class="mb-6 p-4 bg-green-50 border border-green-100 rounded-2xl flex items-center gap-3 animate-pulse">
+                    <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center text-green-600 flex-shrink-0">
+                        <i data-lucide="check-circle" class="w-4 h-4"></i>
+                    </div>
+                    <p class="text-xs font-bold text-green-700">{{ session('status') }}</p>
+                </div>
+            @endif
 
-                    <form method="POST" action="{{ route('password.update') }}">
-                        @csrf
-                        <input type="hidden" name="token" value="{{ $token }}">
+            @if ($errors->any())
+                <div class="mb-6 p-4 bg-red-50 border border-red-100 rounded-2xl flex items-start gap-3">
+                    <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center text-red-600 flex-shrink-0 mt-1">
+                        <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-red-700">Ups, cek lagi:</p>
+                        <ul class="list-disc list-inside text-xs text-red-600 mt-1">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                </div>
+            @endif
 
-                        {{-- Email --}}
-                        <div class="mb-4">
-                            <label for="email" class="form-label fw-semibold text-gray-700 mb-2">
-                                Email
-                            </label>
-                            <div class="input-group">
-                                <span class="input-group-text bg-white border-end-0">
-                                    <i class="fas fa-envelope text-gray-500"></i>
-                                </span>
-                                <input id="email" name="email" type="email" 
-                                       class="form-control border-start-0 ps-3 @error('email') is-invalid @enderror" 
-                                       value="{{ $email ?? old('email') }}" required autocomplete="email" readonly>
-                            </div>
-                            @error('email')
-                                <div class="text-danger small mt-2">
-                                    <i class="fas fa-exclamation-circle me-1"></i> {{ $message }}
-                                </div>
-                            @enderror
-                        </div>
+            <form method="POST" action="{{ route('password.update') }}" class="space-y-5">
+                @csrf
+                <input type="hidden" name="token" value="{{ $token }}">
 
-                        {{-- New Password --}}
-                        <div class="mb-4">
-                            <label for="password" class="form-label fw-semibold text-gray-700 mb-2">
-                                Password Baru
-                            </label>
-                            <div class="input-group">
-                                <span class="input-group-text bg-white border-end-0">
-                                    <i class="fas fa-lock text-gray-500"></i>
-                                </span>
-                                <input id="password" name="password" type="password" 
-                                       class="form-control border-start-0 border-end-0 @error('password') is-invalid @enderror" 
-                                       required autocomplete="new-password"
-                                       placeholder="Minimal 8 karakter">
-                                <button class="btn btn-light border-start-0" type="button" id="togglePassword">
-                                    <i class="fas fa-eye text-gray-500"></i>
-                                </button>
-                            </div>
-                            @error('password')
-                                <div class="text-danger small mt-2">
-                                    <i class="fas fa-exclamation-circle me-1"></i> {{ $message }}
-                                </div>
-                            @enderror
-                            <div class="mt-2" id="passwordStrength">
-                                <div class="d-flex justify-content-between mb-1">
-                                    <small class="text-gray-600">Kekuatan password:</small>
-                                    <small class="fw-semibold" id="strengthText">Lemah</small>
-                                </div>
-                                <div class="progress" style="height: 4px;">
-                                    <div class="progress-bar bg-danger" id="strengthBar" style="width: 25%;"></div>
-                                </div>
-                            </div>
-                        </div>
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-600 uppercase tracking-wider ml-1">Email</label>
+                    <div class="relative group">
+                        <i data-lucide="mail" class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5"></i>
+                        <input type="email" name="email" value="{{ $email ?? old('email') }}" required readonly 
+                               class="w-full pl-12 pr-4 py-3.5 rounded-xl glass-input text-slate-600 font-medium text-sm focus:outline-none">
+                    </div>
+                </div>
 
-                        {{-- Confirm Password --}}
-                        <div class="mb-4">
-                            <label for="password-confirm" class="form-label fw-semibold text-gray-700 mb-2">
-                                Konfirmasi Password
-                            </label>
-                            <div class="input-group">
-                                <span class="input-group-text bg-white border-end-0">
-                                    <i class="fas fa-lock text-gray-500"></i>
-                                </span>
-                                <input id="password-confirm" name="password_confirmation" type="password" 
-                                       class="form-control border-start-0 border-end-0" 
-                                       required autocomplete="new-password"
-                                       placeholder="Ketik ulang password">
-                                <button class="btn btn-light border-start-0" type="button" id="toggleConfirmPassword">
-                                    <i class="fas fa-eye text-gray-500"></i>
-                                </button>
-                            </div>
-                            <div class="text-danger small mt-2 d-none" id="passwordError">
-                                <i class="fas fa-exclamation-circle me-1"></i> Password tidak cocok
-                            </div>
-                        </div>
-
-                        {{-- Submit Button --}}
-                        <button type="submit" class="btn-elegant btn-primary-elegant w-100 py-3 fw-semibold mb-4">
-                            <i class="fas fa-save me-2"></i> Simpan Password
+                <div class="space-y-1.5" x-data="{ show: false }">
+                    <label class="text-xs font-bold text-slate-600 uppercase tracking-wider ml-1">Password Baru</label>
+                    <div class="relative group">
+                        <i data-lucide="lock" class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5 group-focus-within:text-brand-500 transition-colors"></i>
+                        <input :type="show ? 'text' : 'password'" name="password" id="password" required placeholder="Min 8 karakter"
+                               class="w-full pl-12 pr-12 py-3.5 rounded-xl glass-input text-slate-800 font-medium text-sm focus:outline-none focus:ring-4 focus:ring-brand-500/10">
+                        <button type="button" @click="show = !show" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors">
+                            <i :data-lucide="show ? 'eye-off' : 'eye'" class="w-5 h-5"></i>
                         </button>
-
-                        {{-- Back to Login --}}
-                        <div class="text-center pt-3 border-top border-gray-200">
-                            <a href="{{ route('login') }}" class="text-decoration-none fw-semibold text-primary">
-                                <i class="fas fa-arrow-left me-2"></i> Kembali ke Login
-                            </a>
-                        </div>
-                    </form>
+                    </div>
+                    
+                    <div class="mt-2 h-1 w-full bg-slate-100 rounded-full overflow-hidden">
+                        <div id="strengthBar" class="h-full bg-red-500 transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <p id="strengthText" class="text-[10px] text-slate-400 font-bold text-right mt-1">Lemah</p>
                 </div>
 
-                {{-- Support Info --}}
-                <div class="text-center mt-3">
-                    <small class="text-gray-500">
-                        <i class="fas fa-question-circle me-1"></i> Masih ada masalah?
-                        <a href="mailto:support@danaku.id" class="text-decoration-none fw-semibold text-primary">
-                            Hubungi Support
-                        </a>
-                    </small>
+                <div class="space-y-1.5" x-data="{ show: false }">
+                    <label class="text-xs font-bold text-slate-600 uppercase tracking-wider ml-1">Konfirmasi Password</label>
+                    <div class="relative group">
+                        <i data-lucide="check-circle" class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5 group-focus-within:text-brand-500 transition-colors"></i>
+                        <input :type="show ? 'text' : 'password'" name="password_confirmation" id="password_confirmation" required placeholder="Ketik ulang password"
+                               class="w-full pl-12 pr-12 py-3.5 rounded-xl glass-input text-slate-800 font-medium text-sm focus:outline-none focus:ring-4 focus:ring-brand-500/10">
+                        <button type="button" @click="show = !show" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors">
+                            <i :data-lucide="show ? 'eye-off' : 'eye'" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <p id="passwordError" class="hidden text-xs text-red-500 font-bold mt-1 ml-1 flex items-center gap-1">
+                        <i data-lucide="alert-circle" class="w-3 h-3"></i> Password gak cocok nih.
+                    </p>
                 </div>
+
+                <button type="submit" class="btn-shine w-full py-4 rounded-xl bg-slate-900 text-white font-bold text-sm shadow-xl hover:bg-brand-600 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2">
+                    <i data-lucide="save" class="w-4 h-4"></i> Simpan Password Baru
+                </button>
+            </form>
+
+            <div class="mt-8 text-center border-t border-slate-200 pt-6">
+                <a href="{{ route('login') }}" class="inline-flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-brand-600 transition-colors">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali ke Login
+                </a>
             </div>
         </div>
     </div>
 </div>
 @endsection
 
-@push('styles')
-<style>
-    .section-padding {
-        padding: 4rem 0;
-    }
-
-    .brand-elegant {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-    }
-
-    .requirement-check {
-        width: 20px;
-        height: 20px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .requirement-check .fa-check-circle.text-accent {
-        color: var(--accent) !important;
-    }
-
-    .input-group {
-        border: 2px solid var(--gray-200);
-        border-radius: var(--radius-md);
-        overflow: hidden;
-        transition: all var(--transition-base);
-    }
-
-    .input-group:focus-within {
-        border-color: var(--primary);
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-    }
-
-    .input-group-text {
-        border: none;
-        background: white;
-        padding: 0.75rem 1rem;
-    }
-
-    .input-group .form-control {
-        border: none;
-        padding: 0.75rem 1rem;
-        font-size: 0.9375rem;
-    }
-
-    .input-group .form-control[readonly] {
-        background-color: var(--gray-50);
-        color: var(--gray-600);
-    }
-
-    .input-group .btn-light {
-        border: none;
-        background: white;
-        color: var(--gray-500);
-        padding: 0.75rem 1rem;
-        transition: all var(--transition-base);
-    }
-
-    .input-group .btn-light:hover {
-        background: var(--primary-light);
-        color: white;
-    }
-
-    .btn-elegant {
-        padding: 0.75rem 1.5rem;
-    }
-
-    .alert-success {
-        background-color: rgba(16, 185, 129, 0.1);
-        border-color: rgba(16, 185, 129, 0.2);
-        color: var(--accent-dark);
-    }
-
-    .alert-danger {
-        background-color: rgba(239, 68, 68, 0.1);
-        border-color: rgba(239, 68, 68, 0.2);
-        color: #dc3545;
-    }
-
-    .progress {
-        background-color: var(--gray-200);
-        border-radius: var(--radius-full);
-    }
-
-    .progress-bar {
-        border-radius: var(--radius-full);
-        transition: width 0.3s ease;
-    }
-
-    @media (max-width: 768px) {
-        .section-padding {
-            padding: 3rem 0;
-        }
-        
-        .col-lg-5 {
-            max-width: 500px;
-        }
-    }
-</style>
-@endpush
-
 @push('scripts')
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        // Password toggles
-        const togglePassword = document.getElementById('togglePassword');
-        const password = document.getElementById('password');
-        const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
-        const confirmPassword = document.getElementById('password-confirm');
-
-        if (togglePassword && password) {
-            togglePassword.addEventListener('click', function() {
-                const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
-                password.setAttribute('type', type);
-                
-                const icon = this.querySelector('i');
-                if (type === 'password') {
-                    icon.classList.remove('fa-eye-slash');
-                    icon.classList.add('fa-eye');
-                } else {
-                    icon.classList.remove('fa-eye');
-                    icon.classList.add('fa-eye-slash');
-                }
-            });
-        }
-
-        if (toggleConfirmPassword && confirmPassword) {
-            toggleConfirmPassword.addEventListener('click', function() {
-                const type = confirmPassword.getAttribute('type') === 'password' ? 'text' : 'password';
-                confirmPassword.setAttribute('type', type);
-                
-                const icon = this.querySelector('i');
-                if (type === 'password') {
-                    icon.classList.remove('fa-eye-slash');
-                    icon.classList.add('fa-eye');
-                } else {
-                    icon.classList.remove('fa-eye');
-                    icon.classList.add('fa-eye-slash');
-                }
-            });
-        }
-
-        // Password strength checker
         const passwordInput = document.getElementById('password');
+        const confirmInput = document.getElementById('password_confirmation');
         const strengthBar = document.getElementById('strengthBar');
         const strengthText = document.getElementById('strengthText');
+        const passwordError = document.getElementById('passwordError');
+        const reqChecks = document.querySelectorAll('.requirement-check');
 
+        // Logic Strength Checker
         if (passwordInput && strengthBar && strengthText) {
             passwordInput.addEventListener('input', function() {
-                const password = this.value;
+                const val = this.value;
                 let strength = 0;
                 
-                if (password.length >= 8) strength += 25;
-                if (/[A-Z]/.test(password)) strength += 25;
-                if (/[a-z]/.test(password)) strength += 25;
-                if (/[0-9]/.test(password)) strength += 25;
-                
+                // Logic simple: 
+                // 1. Length >= 8
+                // 2. Ada Huruf Besar
+                // 3. Ada Huruf Kecil
+                // 4. Ada Angka
+
+                const hasLen = val.length >= 8;
+                const hasUpper = /[A-Z]/.test(val);
+                const hasLower = /[a-z]/.test(val);
+                const hasNum = /[0-9]/.test(val);
+
+                if (hasLen) strength += 25;
+                if (hasUpper) strength += 25;
+                if (hasLower) strength += 25;
+                if (hasNum) strength += 25;
+
+                // Update Bar UI
                 strengthBar.style.width = strength + '%';
-                
-                if (strength < 50) {
-                    strengthBar.className = 'progress-bar bg-danger';
-                    strengthText.textContent = 'Lemah';
-                    strengthText.className = 'fw-semibold text-danger';
-                } else if (strength < 75) {
-                    strengthBar.className = 'progress-bar bg-warning';
-                    strengthText.textContent = 'Cukup';
-                    strengthText.className = 'fw-semibold text-warning';
+                if (strength <= 25) {
+                    strengthBar.className = 'h-full bg-red-500 transition-all duration-300';
+                    strengthText.innerText = 'Lemah';
+                    strengthText.className = 'text-[10px] text-red-500 font-bold text-right mt-1';
+                } else if (strength <= 75) {
+                    strengthBar.className = 'h-full bg-yellow-500 transition-all duration-300';
+                    strengthText.innerText = 'Lumayan';
+                    strengthText.className = 'text-[10px] text-yellow-600 font-bold text-right mt-1';
                 } else {
-                    strengthBar.className = 'progress-bar bg-success';
-                    strengthText.textContent = 'Kuat';
-                    strengthText.className = 'fw-semibold text-success';
+                    strengthBar.className = 'h-full bg-green-500 transition-all duration-300';
+                    strengthText.innerText = 'Kuat Banget 🔥';
+                    strengthText.className = 'text-[10px] text-green-600 font-bold text-right mt-1';
                 }
 
-                // Update requirement checks in left panel
-                updateRequirementCheck('length', password.length >= 8);
-                updateRequirementCheck('uppercase', /[A-Z]/.test(password));
-                updateRequirementCheck('lowercase', /[a-z]/.test(password));
-                updateRequirementCheck('number', /[0-9]/.test(password));
+                // Update Left Side Checks
+                updateCheck(reqChecks[0], hasLen);
+                updateCheck(reqChecks[1], hasUpper && hasLower);
+                updateCheck(reqChecks[2], hasNum);
             });
         }
 
-        function updateRequirementCheck(type, isValid) {
-            const requirements = {
-                'length': 'Minimal 8 karakter',
-                'uppercase': 'Huruf besar & kecil',
-                'lowercase': 'Huruf besar & kecil',
-                'number': 'Minimal 1 angka'
-            };
-            
-            // Find and update all matching requirement items
-            document.querySelectorAll('.requirement-check').forEach(check => {
-                const textElement = check.nextElementSibling;
-                if (textElement && textElement.textContent.includes(requirements[type])) {
-                    const icon = check.querySelector('i');
-                    if (isValid) {
-                        icon.classList.remove('text-gray-300');
-                        icon.classList.add('text-accent');
-                    } else {
-                        icon.classList.remove('text-accent');
-                        icon.classList.add('text-gray-300');
-                    }
-                }
-            });
+        function updateCheck(el, isValid) {
+            const icon = el.querySelector('i');
+            if (isValid) {
+                el.classList.remove('text-slate-600');
+                el.classList.add('text-green-600', 'font-bold');
+                icon.classList.remove('text-slate-300');
+                icon.classList.add('text-green-500');
+            } else {
+                el.classList.add('text-slate-600');
+                el.classList.remove('text-green-600', 'font-bold');
+                icon.classList.add('text-slate-300');
+                icon.classList.remove('text-green-500');
+            }
         }
 
-        // Password confirmation
-        if (password && confirmPassword) {
-            const passwordError = document.getElementById('passwordError');
-            
-            confirmPassword.addEventListener('input', function() {
-                if (this.value && this.value !== password.value) {
-                    passwordError.classList.remove('d-none');
-                    this.classList.add('is-invalid');
+        // Logic Match Password
+        if (passwordInput && confirmInput) {
+            confirmInput.addEventListener('input', function() {
+                if (this.value && this.value !== passwordInput.value) {
+                    passwordError.classList.remove('hidden');
+                    this.classList.add('border-red-500');
                 } else {
-                    passwordError.classList.add('d-none');
-                    this.classList.remove('is-invalid');
+                    passwordError.classList.add('hidden');
+                    this.classList.remove('border-red-500');
                 }
             });
         }
 
-        // Form validation
+        // Loading State
         const form = document.querySelector('form');
-        if (form) {
-            form.addEventListener('submit', function(e) {
-                // Check if passwords match
-                if (password && confirmPassword && password.value !== confirmPassword.value) {
-                    e.preventDefault();
-                    passwordError.classList.remove('d-none');
-                    confirmPassword.classList.add('is-invalid');
-                    confirmPassword.focus();
-                    return false;
-                }
-
-                // Check password strength
-                const strength = calculatePasswordStrength(password.value);
-                if (strength < 50) {
-                    e.preventDefault();
-                    alert('Password terlalu lemah. Gunakan kombinasi huruf besar, kecil, dan angka.');
-                    password.focus();
-                    return false;
-                }
-
-                // Add loading state
-                const submitButton = this.querySelector('button[type="submit"]');
-                if (submitButton) {
-                    submitButton.disabled = true;
-                    submitButton.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Menyimpan...';
-                }
+        if(form) {
+            form.addEventListener('submit', function() {
+                const btn = this.querySelector('button[type="submit"]');
+                btn.disabled = true;
+                btn.innerHTML = '<i class="animate-spin" data-lucide="loader-2"></i> Menyimpan...';
+                lucide.createIcons();
             });
-        }
-
-        function calculatePasswordStrength(password) {
-            let strength = 0;
-            if (password.length >= 8) strength += 25;
-            if (/[A-Z]/.test(password)) strength += 25;
-            if (/[a-z]/.test(password)) strength += 25;
-            if (/[0-9]/.test(password)) strength += 25;
-            return strength;
-        }
-
-        // Input focus effects
-        const inputs = document.querySelectorAll('.form-control');
-        inputs.forEach(input => {
-            input.addEventListener('focus', function() {
-                this.closest('.input-group').classList.add('focused');
-            });
-            
-            input.addEventListener('blur', function() {
-                this.closest('.input-group').classList.remove('focused');
-            });
-        });
-
-        // Auto focus on password field
-        if (password) {
-            setTimeout(() => {
-                password.focus();
-            }, 300);
         }
     });
 </script>
